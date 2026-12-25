@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heath Ledger · The Joker Legacy | 2027 Interactive Deck</title>
+  <meta name="description" content="An ultra-modern 2027 interactive cinematic presentation exploring Heath Ledger's iconic Joker in Christopher Nolan's trilogy and his unforgettable filmography." />
+  <meta property="og:title" content="Heath Ledger — The Legend Behind the Smile (2027 Deck)" />
+  <meta property="og:image" content="assets/joker-noir.jpg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Atmospheric Layers -->
+  <canvas id="bgCanvas"></canvas>
+  <div class="joker-stage" id="jokerStage" aria-hidden="true">
+    <div class="stage-backdrop-depth" id="stageDepth"></div>
+    <div class="personas-layer" id="personasLayer">
+      <div class="persona persona-vest" id="pVest" data-persona="vest">
+        <img src="assets/joker-vest.jpg" alt="Joker Green Vest look" />
+        <span class="persona-label">الصديرية الخضراء · Green Vest</span>
+      </div>
+      <div class="persona persona-coat focused" id="pCoat" data-persona="coat">
+        <img src="assets/joker-coat.jpg" alt="Joker Purple Overcoat look" />
+        <span class="persona-label">المعطف البنفسجي · Purple Coat</span>
+      </div>
+      <div class="persona persona-nurse" id="pNurse" data-persona="nurse">
+        <img src="assets/hospital.jpg" alt="Joker Nurse Disguise look" />
+        <span class="persona-label">زي الممرضة · Hospital Scene</span>
+      </div>
+    </div>
+    <div class="stage-spotlight" id="stageSpotlight"></div>
+  </div>
+  <div class="cursor-halo" id="cursorHalo" aria-hidden="true"></div>
+  <div class="stage-hint-badge" id="stageHint">حرّك الماوس يميناً ويساراً — الجوكر يتابعك بكل أزيائه ✨</div>
+
+  <!-- Floating Outfit & Stage Control Dock -->
+  <div class="outfit-dock" id="outfitDock" role="group" aria-label="Interactive Joker outfits">
+    <button class="outfit-chip active" data-mode="auto">🎯 يتبع الماوس</button>
+    <button class="outfit-chip" data-mode="coat">🟣 المعطف البنفسجي</button>
+    <button class="outfit-chip" data-mode="vest">🟢 الصديرية الخضراء</button>
+    <button class="outfit-chip" data-mode="nurse">⚪ زي الممرضة</button>
+    <button class="outfit-chip solo-btn" id="soloStageBtn">👁 الخلفية فقط</button>
+  </div>
+
+  <div class="ambient-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="autoplay-bar" id="autoplayBar"></div>
+
+  <!-- Top HUD -->
+  <header class="hud-top">
+    <div class="hud-brand">
+      <span class="hud-badge" data-t="badge">عرض سينمائي 2027</span>
+      <span class="hud-title" data-t="deckTitle">هيث ليدجر · أسطورة الجوكر</span>
+    </div>
+    <div class="hud-controls">
+      <button class="hud-btn" id="overviewBtn" title="Overview (O)">
+        <span>▦</span><span class="lbl" data-t="btnOverview">الشرائح</span>
+      </button>
+      <button class="hud-btn" id="autoplayBtn" title="Autoplay (P)">
+        <span id="playIcon">▶</span><span class="lbl" id="playLbl" data-t="btnPlay">تشغيل تلقائي</span>
+      </button>
+      <button class="hud-btn" id="fullscreenBtn" title="Fullscreen (F)">
+        <span>⛶</span><span class="lbl" data-t="btnFull">ملء الشاشة</span>
+      </button>
+      <button class="hud-btn lang-btn-active" id="langBtn" data-t="langSwitch">EN</button>
+    </div>
+  </header>
+
+  <!-- Main Presentation Stage -->
+  <main class="deck" id="deck">
+
+    <!-- SLIDE 1: Hero Cover -->
+    <section class="slide active" data-slide="0">
+      <img class="hero-bg-img" src="assets/joker-noir.jpg" alt="Heath Ledger as The Joker noir portrait" />
+      <div class="hero-bg-layer"></div>
+      <div class="slide-inner hero-content">
+        <div class="hero-years reveal d1" data-t="heroYears">1979 — 2008 · أستراليا ← هوليوود</div>
+        <h1 class="hero-name reveal d2" data-th="heroName">هيث <span class="accent-emerald glitch">ليدجر</span></h1>
+        <div class="hero-quote reveal d3" data-t="heroQuote">«لماذا كل هذه الجدية؟» — Why so serious?</div>
+        <p class="slide-lead reveal d3" data-t="heroLead"></p>
+        <div class="hero-actions reveal d4">
+          <button class="cta-primary" id="startDeckBtn">
+            <span data-t="ctaStart">ابدأ العرض التقديمي</span>
+            <span aria-hidden="true">→</span>
+          </button>
+          <button class="cta-ghost" id="jumpRolesBtn" data-t="ctaRoles">استكشف أدواره الأخرى</button>
+        </div>
+        <div class="hero-hint reveal d5">
+          <span data-t="heroHint">استخدم أسهم الكيبورد</span>
+          <span class="kbd">←</span><span class="kbd">→</span>
+          <span data-t="heroHint2">أو اضغط O لعرض كل الشرائح</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: Batman Begins Clue & Flip Card -->
+    <section class="slide" data-slide="1">
+      <div class="slide-inner split-2">
+        <div>
+          <span class="kicker reveal d1" data-t="s2Kicker"></span>
+          <h2 class="slide-h2 reveal d2" data-th="s2Title"></h2>
+          <p class="slide-lead reveal d3" data-t="s2Lead"></p>
+          <div class="fact-pill-list reveal d4">
+            <div class="glass fact-pill">
+              <strong data-t="s2F1T"></strong>
+              <p data-t="s2F1D"></p>
+            </div>
+            <div class="glass fact-pill violet">
+              <strong data-t="s2F2T"></strong>
+              <p data-t="s2F2D"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal d3">
+          <div class="flip-stage" id="clueFlipStage" title="Click to flip">
+            <div class="flip-card" id="clueFlipCard">
+              <div class="flip-face">
+                <img src="assets/joker-card.jpg" alt="Joker playing card evidence bag from Batman Begins 2005" />
+                <div class="flip-tag">
+                  <span data-t="s2CardFront"></span>
+                  <span style="color:var(--emerald);">2005 ↻</span>
+                </div>
+              </div>
+              <div class="flip-face flip-back">
+                <img src="assets/joker-hero.jpg" alt="Heath Ledger as The Joker in The Dark Knight 2008" />
+                <div class="flip-tag">
+                  <span data-t="s2CardBack"></span>
+                  <span style="color:var(--crimson);">2008 ↻</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p style="text-align:center;margin-top:14px;font-size:0.84rem;color:var(--emerald);font-weight:700;" data-t="s2FlipHint"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: The Method -->
+    <section class="slide" data-slide="2">
+      <div class="slide-inner">
+        <span class="kicker reveal d1" data-t="s3Kicker"></span>
+        <h2 class="slide-h2 reveal d2" data-th="s3Title"></h2>
+        <p class="slide-lead reveal d2" data-t="s3Lead"></p>
+        <div class="method-grid reveal d3" id="methodGrid"></div>
+        <div class="glass method-banner reveal d4">
+          <q data-t="s3Banner"></q>
+          <span class="hud-badge" style="flex-shrink:0;" data-t="s3BannerLbl"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: Iconic Scenes -->
+    <section class="slide" data-slide="3">
+      <div class="slide-inner">
+        <span class="kicker reveal d1" data-t="s4Kicker"></span>
+        <h2 class="slide-h2 reveal d2" data-th="s4Title"></h2>
+        <p class="slide-lead reveal d2" data-t="s4Lead"></p>
+        <div class="scene-stage reveal d3">
+          <div class="scene-viewer">
+            <img id="sceneImg" src="assets/interrogation.jpg" alt="The Dark Knight scene" />
+            <div class="scene-overlay">
+              <div class="scene-quote" id="sceneQuote"></div>
+              <div class="scene-meta" id="sceneFact"></div>
+            </div>
+          </div>
+          <div class="scene-tabs" id="sceneTabs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: Beyond Gotham Roles -->
+    <section class="slide" data-slide="4">
+      <div class="slide-inner">
+        <span class="kicker reveal d1" data-t="s5Kicker"></span>
+        <h2 class="slide-h2 reveal d2" data-th="s5Title"></h2>
+        <p class="slide-lead reveal d2" data-t="s5Lead"></p>
+        <div class="roles-grid reveal d3" id="rolesGrid"></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: Timeline -->
+    <section class="slide" data-slide="5">
+      <div class="slide-inner">
+        <span class="kicker reveal d1" data-t="s6Kicker"></span>
+        <h2 class="slide-h2 reveal d2" data-th="s6Title"></h2>
+        <p class="slide-lead reveal d2" data-t="s6Lead"></p>
+        <div class="timeline-track reveal d3" id="timelineTrack"></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: Awards & Animated Counters -->
+    <section class="slide" data-slide="6">
+      <div class="slide-inner">
+        <span class="kicker reveal d1" data-t="s7Kicker"></span>
+        <h2 class="slide-h2 reveal d2" data-th="s7Title"></h2>
+        <p class="slide-lead reveal d2" data-t="s7Lead"></p>
+        <div class="stats-grid reveal d3" id="statsGrid"></div>
+        <div class="glass crown-strip reveal d4" data-t="s7Crown"></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: Hidden Talents -->
+    <section class="slide" data-slide="7">
+      <div class="slide-inner">
+        <span class="kicker reveal d1" data-t="s8Kicker"></span>
+        <h2 class="slide-h2 reveal d2" data-th="s8Title"></h2>
+        <p class="slide-lead reveal d2" data-t="s8Lead"></p>
+        <div class="talents-grid reveal d3">
+          <div class="portrait-frame">
+            <img src="assets/heath-portrait.jpg" alt="Heath Ledger smiling holding award" />
+          </div>
+          <div class="talent-list" id="talentList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: Interactive Quiz -->
+    <section class="slide" data-slide="8">
+      <div class="slide-inner" style="text-align:center;">
+        <span class="kicker reveal d1" data-t="s9Kicker"></span>
+        <h2 class="slide-h2 reveal d2" data-th="s9Title"></h2>
+        <p class="slide-lead reveal d2" style="margin:0 auto;" data-t="s9Lead"></p>
+        <div class="glass quiz-box reveal d3" id="quizBox"></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: Closing Tribute -->
+    <section class="slide" data-slide="9">
+      <img class="hero-bg-img" src="assets/joker-fire.jpg" alt="Cinematic fire backdrop" style="opacity:0.22;" />
+      <div class="hero-bg-layer"></div>
+      <div class="slide-inner tribute-wrap" style="position:relative;z-index:3;">
+        <div class="tribute-avatar reveal d1">
+          <img src="assets/parnassus.jpg" alt="Heath Ledger warm smile in Doctor Parnassus" />
+        </div>
+        <div class="tribute-dates reveal d2">1979 — 2008</div>
+        <div class="tribute-quote reveal d2" data-t="s10Quote"></div>
+        <p class="slide-lead reveal d3" style="margin:0 auto 28px;" data-t="s10Lead"></p>
+        <div class="tribute-btns reveal d4">
+          <button class="cta-primary" id="restartBtn" data-t="s10Restart"></button>
+          <button class="cta-ghost" id="tributeOverviewBtn" data-t="s10AllSlides"></button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Navigation HUD -->
+  <footer class="hud-bottom">
+    <div class="slide-counter" id="slideCounter">01 / 10</div>
+    <div class="dot-track" id="dotTrack"></div>
+    <div class="nav-arrows">
+      <button class="arrow-btn" id="prevBtn" aria-label="Previous slide">‹</button>
+      <button class="arrow-btn" id="nextBtn" aria-label="Next slide">›</button>
+    </div>
+  </footer>
+
+  <!-- Slide Overview Sorter Modal -->
+  <div class="overview-modal" id="overviewModal">
+    <button class="close-modal" id="closeOverviewBtn" style="position:fixed;top:18px;inset-inline-end:24px;">×</button>
+    <div class="overview-grid" id="overviewGrid"></div>
+  </div>
+
+  <!-- Role Detail Modal -->
+  <div class="role-modal" id="roleModal">
+    <div class="glass role-modal-card">
+      <button class="close-modal" id="closeRoleModalBtn">×</button>
+      <img class="role-modal-img" id="roleModalImg" src="" alt="" />
+      <div class="role-modal-body">
+        <span class="hud-badge" id="roleModalYear" style="margin-bottom:10px;display:inline-block;"></span>
+        <h3 id="roleModalTitle" style="font-size:1.6rem;margin-bottom:4px;"></h3>
+        <div id="roleModalChar" style="color:#b785ff;font-weight:700;margin-bottom:12px;"></div>
+        <p id="roleModalDetail" style="color:var(--ink-dim);line-height:1.65;font-size:0.96rem;"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
